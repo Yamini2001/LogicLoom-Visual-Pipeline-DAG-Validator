@@ -1,0 +1,51 @@
+{
+    "nodes": [
+        {
+            "id": "input_1",
+            "type": "inputNode",
+            "data": {
+                "inputName": "Username",
+                "inputType": "Text"
+            }
+        },
+        {
+            "id": "text_1",
+            "type": "textNode",
+            "data": {
+                "text": "Hello {{Username}}"
+            }
+        },
+        {
+            "id": "llm_1",
+            "type": "llmNode",
+            "data": {
+                "model": "gpt-4",
+                "prompt": "Generate greeting for {{Username}}"
+            }
+        },
+        {
+            "id": "output_1",
+            "type": "outputNode",
+            "data": {
+                "outputName": "Greeting"
+            }
+        }
+    ],
+    "edges": [
+        {
+            "id": "edge_1",
+            "source": "input_1",
+            "target": "text_1"
+        },
+        {
+            "id": "edge_2",
+            "source": "text_1",
+            "target": "llm_1"
+        },
+        {
+            "id": "edge_3",
+            "source": "llm_1",
+            "target": "output_1"
+        }
+    ]
+}
